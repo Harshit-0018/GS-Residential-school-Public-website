@@ -1,11 +1,12 @@
 import { admissionSteps, documents, school } from "../content.mjs";
 import { icon } from "../components.mjs";
+import { grades } from "../admissions-data.mjs";
 const details = (title, text, id) => [title, "<p>" + text + "</p>", id];
 export default {
   title: "Admissions",
   description:
     "Find out how to apply, download the school’s admission form and contact the admissions office.",
-  render: ({ masthead, brief, link, documentGroup, accordion }, options) => `
+  render: ({ masthead, brief, link, documentGroup, accordion, url }, options) => `
       ${masthead("Admissions", "Your journey starts here", "Find out how to apply and talk with the admissions office about joining G.S. Residential School.", "assembly")}
       <section class="section"><div class="shell split admissions-layout" id="how-to-apply">
         <div>${brief("HOW TO APPLY", "The admission process", "Applications are submitted at the school office. Ask the admissions team about class availability, dates and requirements.")}
@@ -23,7 +24,10 @@ export default {
           ${link("Directions to the school", school.maps, "text-link", "external")}
         </div>
         ${
-          options.netlify
+          options.backend
+            ? `<form class="enquiry-form" data-admissions-enquiry method="post" action="/api/admissions/enquiries">
+          <p hidden><label>Leave this empty <input name="office-name" tabindex="-1" autocomplete="off"></label></p>`
+            : options.netlify
             ? `<form class="enquiry-form" name="admissions" method="post" action="/enquiry-received/" data-netlify="true" netlify-honeypot="office-name">
           <input type="hidden" name="form-name" value="admissions"><p hidden><label>Leave this empty <input name="office-name" tabindex="-1" autocomplete="off"></label></p>`
             : `<form class="enquiry-form" data-email-form data-email="${school.email}" action="mailto:${school.email}" method="post" enctype="text/plain">`
@@ -32,11 +36,12 @@ export default {
             <label>Parent or guardian name <input name="parent" autocomplete="name" required maxlength="80"></label>
             <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="120"></label>
             <label>Phone number <span>(optional)</span> <input name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
-            <label>Class of interest <select name="class" required><option value="">Select a class</option>${["Nursery", "LKG", "UKG", ...Array.from({ length: 12 }, (_, index) => "Class " + (index + 1))].map((grade) => "<option>" + grade + "</option>").join("")}</select></label>
+            <label>Class of interest <select name="class" required><option value="">Select a class</option>${grades.map((grade) => "<option>" + grade + "</option>").join("")}</select></label>
           </div>
           <label>Your question <textarea name="question" rows="4" required maxlength="600"></textarea></label>
-          <p class="form-note">${options.netlify ? "We’ll use your contact details to respond to your enquiry." : "This opens an email draft for you to send to the school office."} Please leave out identity numbers and documents.</p>
-          <button class="button button-blue" type="submit">${options.netlify ? "Send enquiry" : "Open email draft"} ${icon("arrow")}</button>
+          <p class="form-note">${options.netlify || options.backend ? "We’ll use your contact details to respond to your enquiry." : "This opens an email draft for you to send to the school office."} Please leave out identity numbers and documents.</p>
+          <button class="button button-blue" type="submit"${options.backend ? " disabled" : ""}>${options.netlify || options.backend ? "Send enquiry" : "Open email draft"} ${icon("arrow")}</button>
+          ${options.backend ? `<noscript><p>Email <a href="mailto:${school.email}">${school.email}</a> to submit an enquiry.</p></noscript>` : ""}
           <p class="form-status" role="status" hidden></p>
         </form>
       </div></section>
@@ -60,5 +65,6 @@ export default {
             "Yes. Call or email the school office to arrange a time and find out where to report when you arrive.",
           ),
         ])}
-      </div></section>`,
+      </div></section>
+      ${options.backend ? `<script type="module" src="${url('assets/admissions-enquiry.js')}"></script>` : ""}`,
 };

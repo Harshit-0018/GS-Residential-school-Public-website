@@ -1,9 +1,10 @@
-import { cp, mkdir, writeFile } from 'node:fs/promises';
+import { cp, mkdir, rm, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { legacyDocuments, legacyRoutes, school } from '../src/content.mjs';
 import { components, escape } from '../src/components.mjs';
 import { pages } from '../src/pages.mjs';
+import admissionsDashboard from '../src/pages/admissions-dashboard.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const output = join(root, 'dist');
@@ -24,7 +25,13 @@ if (transferPortal && new URL(transferPortal).origin === siteUrl.origin &&
   throw new Error('TRANSFER_CERTIFICATE_URL must point to the existing provider or archived lookup instead of this site’s transfer certificate page.');
 }
 
-const options = { netlify: process.env.ENQUIRY_MODE === 'netlify', transferPortal };
+const enquiryMode = process.env.ENQUIRY_MODE || (process.env.NETLIFY === 'true' ? 'netlify' : 'email');
+const options = {
+  netlify: enquiryMode === 'netlify',
+  backend: enquiryMode === 'backend',
+  transferPortal,
+};
+const activePages = options.backend ? { ...pages, 'admissions/staff/': admissionsDashboard } : pages;
 const files = (route) => route.endsWith('.html') ? route : route + 'index.html';
 const baseFor = (route) => '../'.repeat(route.split('/').filter(Boolean).length - Number(route.endsWith('.html')));
 const canonical = (route) => new URL(route, siteUrl).href;
@@ -36,9 +43,10 @@ async function write(path, content) {
 }
 
 await mkdir(output, { recursive: true });
+if (!options.backend) await rm(join(output, 'admissions', 'staff', 'index.html'), { force: true });
 await cp(join(root, 'assets'), join(output, 'assets'), { recursive: true });
 
-for (const [route, page] of Object.entries(pages)) {
+for (const [route, page] of Object.entries(activePages)) {
   const base = route === '404.html' ? siteUrl.pathname : baseFor(route);
   const ui = components(base, route);
   const canonicalUrl = escape(canonical(route));
@@ -108,6 +116,6 @@ const redirects = [
 await write('_redirects', redirects.map(([route, target]) => '/' + route + ' /' + target + ' 301!').join('\n') + '\n');
 await write('robots.txt', 'User-agent: *\nAllow: /\nSitemap: ' + canonical('sitemap.xml') + '\n');
 await write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
-  Object.entries(pages).filter(([, page]) => !page.noIndex).map(([route]) => '\n  <url><loc>' +
+  Object.entries(activePages).filter(([, page]) => !page.noIndex).map(([route]) => '\n  <url><loc>' +
   escape(canonical(route)) + '</loc></url>').join('') + '\n</urlset>\n');
-console.log('Built ' + Object.keys(pages).length + ' pages and ' + Object.keys(legacyRoutes).length + ' legacy routes.');
+console.log('Built ' + Object.keys(activePages).length + ' pages and ' + Object.keys(legacyRoutes).length + ' legacy routes.');

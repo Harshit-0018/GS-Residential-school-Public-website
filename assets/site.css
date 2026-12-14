@@ -1636,6 +1636,34 @@ tbody th {
     font-size: 0.57rem;
   }
 }
+[data-admissions-dashboard] .enquiry-form {
+  max-width: 32rem;
+  margin-top: 1rem;
+}
+.admissions-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+.admissions-inbox {
+  display: grid;
+  gap: 1rem;
+  margin-block: 1.5rem;
+}
+.admissions-inbox h2 {
+  font-size: 1.3rem;
+}
+.admissions-inbox label {
+  display: block;
+  margin-top: 1rem;
+}
+.admissions-inbox select,
+.admissions-toolbar select {
+  min-height: 44px;
+  margin-inline-start: 0.35rem;
+}
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
