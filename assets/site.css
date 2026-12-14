@@ -1187,6 +1187,12 @@ tbody th {
 .slider button:first-child svg {
   transform: rotate(180deg);
 }
+.slider .slider-rotation {
+  width: auto;
+  padding-inline: 0.65rem;
+  border-radius: 22px;
+  font-size: 0.875rem;
+}
 .slider span {
   font-size: 0.87rem;
   font-weight: 700;

@@ -14,9 +14,10 @@ export default {
 <div class="button-row">${link("Explore Admissions", "admissions/", "button button-gold")}${link("Our Campus", "campus-life/", "button button-outline", "external")}</div>
 </div>
 <div class="shell slider" hidden>
-<button aria-label="Previous campus photo">${icon("arrow")}</button>
-<button aria-label="Next campus photo">${icon("arrow")}</button>
-<span aria-live="polite">School parade</span>
+<button type="button" aria-label="Previous campus photo">${icon("arrow")}</button>
+<button type="button" aria-label="Next campus photo">${icon("arrow")}</button>
+<button type="button" class="slider-rotation">Pause</button>
+<span aria-live="off">School parade</span>
 </div>
 </section>
 <section class="quick-band" aria-label="Quick links">

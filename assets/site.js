@@ -105,16 +105,48 @@ const slider = document.querySelector('.slider');
 if (slider) {
   const images = [...document.querySelectorAll('.hero-image img')];
   const captions = ['School parade', 'Sports on the field', 'On the school stage'];
-  const [previous, next] = slider.querySelectorAll('button');
+  const [previous, next, rotation] = slider.querySelectorAll('button');
+  const caption = slider.querySelector('span');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let rotating = !reducedMotion.matches;
   let current = 0;
-  function changePhoto(step) {
+  let timer;
+
+  function changePhoto(step, announce = false) {
     current = (current + step + images.length) % images.length;
     images.forEach((image, index) => {
       image.hidden = index !== current;
     });
-    slider.querySelector('span').textContent = captions[current];
+    caption.setAttribute('aria-live', announce ? 'polite' : 'off');
+    caption.textContent = captions[current];
   }
-  previous.addEventListener('click', () => changePhoto(-1));
-  next.addEventListener('click', () => changePhoto(1));
+
+  function scheduleRotation() {
+    clearInterval(timer);
+    rotation.textContent = rotating ? 'Pause' : 'Play';
+    rotation.setAttribute('aria-label', rotating ? 'Pause automatic photo rotation' : 'Play automatic photo rotation');
+    if (rotating && !document.hidden) {
+      timer = setInterval(() => changePhoto(1), 6000);
+    }
+  }
+
+  previous.addEventListener('click', () => {
+    changePhoto(-1, true);
+    scheduleRotation();
+  });
+  next.addEventListener('click', () => {
+    changePhoto(1, true);
+    scheduleRotation();
+  });
+  rotation.addEventListener('click', () => {
+    rotating = !rotating;
+    scheduleRotation();
+  });
+  reducedMotion.addEventListener('change', () => {
+    rotating = !reducedMotion.matches;
+    scheduleRotation();
+  });
+  document.addEventListener('visibilitychange', scheduleRotation);
+  scheduleRotation();
   slider.hidden = false;
 }
