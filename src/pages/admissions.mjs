@@ -1,0 +1,64 @@
+import { admissionSteps, documents, school } from "../content.mjs";
+import { icon } from "../components.mjs";
+const details = (title, text, id) => [title, "<p>" + text + "</p>", id];
+export default {
+  title: "Admissions",
+  description:
+    "Find out how to apply, download the school’s admission form and contact the admissions office.",
+  render: ({ masthead, brief, link, documentGroup, accordion }, options) => `
+      ${masthead("Admissions", "Your journey starts here", "Find out how to apply and talk with the admissions office about joining G.S. Residential School.", "assembly")}
+      <section class="section"><div class="shell split admissions-layout" id="how-to-apply">
+        <div>${brief("HOW TO APPLY", "The admission process", "Applications are submitted at the school office. Ask the admissions team about class availability, dates and requirements.")}
+          <ol class="steps">${admissionSteps.map(([title, description]) => `<li><h3>${title}</h3><p>${description}</p></li>`).join("")}</ol>
+        </div>
+        <aside class="info-card admissions-kit"><h2>Application documents</h2><p>Download the form and review the school’s published fee structure and academic calendar.</p>
+          ${documentGroup(documents.admissions)}
+          ${link("Talk to Admissions", "#enquiry", "button button-blue")}
+        </aside>
+      </div></section>
+      <section class="section section-tint" id="enquiry"><div class="shell split enquiry-layout">
+        <div>${brief("ADMISSION ENQUIRY", "Talk to our admissions team", "Ask about class availability, entrance assessments, boarding or a campus visit.")}
+          <p class="contact-line">${icon("phone")} <a href="${school.phones[0].href}">${school.phones[0].label}</a></p>
+          <p class="contact-line">${icon("mail")} <a href="mailto:${school.email}">${school.email}</a></p>
+          ${link("Directions to the school", school.maps, "text-link", "external")}
+        </div>
+        ${
+          options.netlify
+            ? `<form class="enquiry-form" name="admissions" method="post" action="/enquiry-received/" data-netlify="true" netlify-honeypot="office-name">
+          <input type="hidden" name="form-name" value="admissions"><p hidden><label>Leave this empty <input name="office-name" tabindex="-1" autocomplete="off"></label></p>`
+            : `<form class="enquiry-form" data-email-form data-email="${school.email}" action="mailto:${school.email}" method="post" enctype="text/plain">`
+        }
+          <div class="form-grid">
+            <label>Parent or guardian name <input name="parent" autocomplete="name" required maxlength="80"></label>
+            <label>Email address <input name="email" type="email" autocomplete="email" required maxlength="120"></label>
+            <label>Phone number <span>(optional)</span> <input name="phone" type="tel" autocomplete="tel" maxlength="25"></label>
+            <label>Class of interest <select name="class" required><option value="">Select a class</option>${["Nursery", "LKG", "UKG", ...Array.from({ length: 12 }, (_, index) => "Class " + (index + 1))].map((grade) => "<option>" + grade + "</option>").join("")}</select></label>
+          </div>
+          <label>Your question <textarea name="question" rows="4" required maxlength="600"></textarea></label>
+          <p class="form-note">${options.netlify ? "We’ll use your contact details to respond to your enquiry." : "This opens an email draft for you to send to the school office."} Please leave out identity numbers and documents.</p>
+          <button class="button button-blue" type="submit">${options.netlify ? "Send enquiry" : "Open email draft"} ${icon("arrow")}</button>
+          <p class="form-status" role="status" hidden></p>
+        </form>
+      </div></section>
+      <section class="section"><div class="shell split"><div>${brief("FREQUENTLY ASKED QUESTIONS", "Before you apply")}</div>
+        ${accordion([
+          details(
+            "Where do I submit the application?",
+            "Submit the completed form and supporting documents at the school office on Malwar Road, near Toll Plaza, Sasaram.",
+          ),
+          details(
+            "What documents should I bring?",
+            "Contact the office for the checklist for your class. Previous school records and a transfer certificate may be required for transfers.",
+          ),
+          details(
+            "Where can I find the fee structure?",
+            "The published fee structure is in Application documents above. For updated fees and residential charges, please contact the admissions office.",
+            "fees",
+          ),
+          details(
+            "Can I visit the campus before applying?",
+            "Yes. Call or email the school office to arrange a time and find out where to report when you arrive.",
+          ),
+        ])}
+      </div></section>`,
+};

@@ -33,6 +33,6 @@ The current WordPress website delegates transfer certificate searches to its sch
 ## Updating school information
 
 - Edit school details, programme information, photo captions, public documents and older page routes in `src/content.mjs`.
-- Edit page copy and layouts in `src/pages.mjs`, shared navigation and markup in `src/components.mjs`.
+- Edit page copy and layouts in individual modules under `src/pages/`. Routes are registered in `src/pages.mjs`, shared navigation and markup in `src/components.mjs`.
 - Replace published files in `assets/documents/` and update their labels when new versions are issued.
 - Photos, crest and PDFs originate from the school’s public website. Font licenses are in `assets/fonts/`.

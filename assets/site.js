@@ -101,3 +101,20 @@ emailForm?.addEventListener('submit', (event) => {
   status.textContent = 'Send the draft from your email app. You can also email ' + emailForm.dataset.email + ' directly.';
   window.location.href = 'mailto:' + emailForm.dataset.email + '?subject=' + subject + '&body=' + body;
 });
+const slider = document.querySelector('.slider');
+if (slider) {
+  const images = [...document.querySelectorAll('.hero-image img')];
+  const captions = ['School parade', 'Sports on the field', 'On the school stage'];
+  const [previous, next] = slider.querySelectorAll('button');
+  let current = 0;
+  function changePhoto(step) {
+    current = (current + step + images.length) % images.length;
+    images.forEach((image, index) => {
+      image.hidden = index !== current;
+    });
+    slider.querySelector('span').textContent = captions[current];
+  }
+  previous.addEventListener('click', () => changePhoto(-1));
+  next.addEventListener('click', () => changePhoto(1));
+  slider.hidden = false;
+}

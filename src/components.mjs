@@ -28,7 +28,7 @@ export const icon = (name) => '<svg aria-hidden="true" width="24" height="24" vi
 export const escape = (value) => String(value).replace(/[&"<>']/g, (character) => ({ '&': '&amp;', '"': '&quot;', '<': '&lt;', '>': '&gt;', "'": '&#39;' }[character]));
 
 export function components(base, route) {
-  const url = (path = '') => base + path;
+  const url = (path = '') => base + path || './';
   const link = (label, path, style = 'text-link', symbol = 'arrow') =>
     '<a class="' + style + '" href="' + escape(/^(https?:|mailto:|tel:|#)/.test(path) ? path : url(path)) + '">' + label + (symbol ? icon(symbol) : '') + '</a>';
   const photo = (key, attributes = '') => {
@@ -40,7 +40,7 @@ export function components(base, route) {
     '<span class="document-icon">' + icon('file') + '</span><span>' + escape(label) +
     '<small>PDF document</small></span>' + icon('download') + '</a>';
   const documentGroup = (entries) => '<div class="document-grid">' + entries.map(([label, file]) => documentLink(label, file)).join('') + '</div>';
-  const brand = () => '<a class="brand" href="' + url() + '"><img src="' + url('assets/photos/crest.png') + '" alt="" width="58" height="58"><span><strong>G.S. Residential School</strong><small>SASARAM, BIHAR</small></span></a>';
+  const brand = () => '<a class="brand" href="' + url() + '"><img src="' + url('assets/photos/crest.png') + '" alt="" width="58" height="58"><span><strong>G.S. Residential School</strong><small>SASARAM • BIHAR</small></span></a>';
   const brief = (eyebrow, heading, description = '') =>
     '<div class="section-intro"><p class="eyebrow">' + eyebrow + '</p><h2>' + heading + '</h2>' + (description ? '<p>' + description + '</p>' : '') + '</div>';
   const masthead = (kicker, heading, description, imageKey) =>
@@ -62,7 +62,7 @@ export function components(base, route) {
   const header = () => '<a class="skip" href="#main">Skip to content</a><div class="utility"><div class="shell utility-inner">' +
     '<a href="' + school.maps + '">' + icon('pin') + 'Malwar Road, Sasaram, Bihar</a><div class="utility-links">' +
     '<a href="' + school.phones[0].href + '">' + icon('phone') + school.phones[0].label + '</a>' +
-    '<a href="' + url('mandatory-public-disclosure/') + '">Mandatory Public Disclosure</a></div></div></div>' +
+    '<a class="utility-extra" href="' + url('notices/') + '">School Notices</a><a class="utility-extra" href="' + url('downloads/') + '">Downloads</a><a href="' + url('mandatory-public-disclosure/') + '">Mandatory Public Disclosure</a></div></div></div>' +
     '<header class="site-header"><div class="shell header-inner">' + brand() +
     '<button class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false">' + icon('menu') + '<span>Menu</span></button>' +
     '<nav class="navigation" aria-label="Main navigation" id="site-navigation">' + nav(navigation) +
