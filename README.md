@@ -60,4 +60,4 @@ The school dashboard is available at `/admissions/staff/` when `ENQUIRY_MODE=bac
 
 Use a Git-connected Netlify build or a CLI deploy that bundles Functions. The existing Drop upload contains static files only. Set the build variable `ENQUIRY_MODE=backend` once the database, sign-in and email settings are ready. Before switching the public form, test a clearly marked enquiry on a staging deployment, check delivery at the school email address, and have the staff member verify sign-in and status changes. Pending notifications are retried every five minutes on a published Netlify deployment for up to 23 hours. A saved enquiry remains visible to staff if email delivery fails.
 
-[Netlify Functions](https://docs.netlify.com/build/functions/get-started/) · [Supabase sign-in codes](https://supabase.com/docs/guides/auth/auth-email-passwordless) · [Supabase SMTP](https://supabase.com/docs/guides/auth/auth-smtp) · [Resend sender and email configuration](https://resend.com/docs/api-reference/emails/send-email)
+
