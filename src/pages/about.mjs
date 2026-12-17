@@ -8,8 +8,8 @@ export default {
       <section class="section"><div class="shell welcome-grid">
         <figure class="welcome-photo">${photo("grounds", 'loading="lazy" decoding="async"')}<figcaption>${icon("pin")} G.S. Residential School, Sasaram</figcaption></figure>
         <div class="welcome-copy">${brief("OUR SCHOOL", "An education grounded in character.")}
-          <p>G.S. Residential School is named in honour of Late Guru Charan Singh. The school is managed by the Late Lalan Prasad Singh Educational Memorial Trust and serves students from Nursery to Class XII.</p>
-          <p>The school follows the CBSE curriculum and combines academic study with sports, creative activities and opportunities to take responsibility within the school community.</p>
+          <p>G.S. Residential School was established in memory of Late Guru Charan Singh and his son, Late Lalan Prasad Singh, of Moresarai, Sasaram. The school began accepting student registrations on 22 December 2014.</p>
+          <p>Today the school is a CBSE-affiliated, English-medium day and residential school for girls and boys from Nursery to Class XII. Students learn through classroom study, technology, sports and creative activities.</p>
           ${link("View CBSE and school records", "mandatory-public-disclosure/")}
         </div></div></section>
       <section class="section section-tint" id="our-aim"><div class="shell">
@@ -22,8 +22,8 @@ export default {
       <section class="section" id="leadership"><div class="shell">
         ${brief("SCHOOL LEADERSHIP", "Meet the leadership team")}
         <div class="cards three">
-          <article class="info-card"><p class="eyebrow">CHAIRMAN</p><h3>Shri Brajesh Kumar Singh</h3><p>Late Lalan Prasad Singh Educational Memorial Trust</p></article>
-          <article class="info-card"><p class="eyebrow">DIRECTOR</p><h3>Shri Mithlesh Kumar Singh</h3><p>The Director’s message emphasises compassion, honesty, integrity and humility as part of an education for life.</p></article>
+          <article class="info-card"><p class="eyebrow">CHAIRMAN</p><h3>Shri Brajesh Kumar Singh</h3><p>Late Lalan Prasad Singh Memorial Educational Trust</p></article>
+          <article class="info-card"><p class="eyebrow">DIRECTOR</p><h3>Shri Mithilesh Kumar Singh</h3><p>The Director’s message emphasises compassion, honesty, integrity and humility as part of an education for life.</p></article>
           <article class="info-card"><p class="eyebrow">PRINCIPAL</p><h3>Mrs. Ganga Gurung</h3><p>The Principal’s message highlights learning through experience, with opportunities to grow in the classroom and on the sports field.</p></article>
         </div></div></section>${visit()}`,
 };

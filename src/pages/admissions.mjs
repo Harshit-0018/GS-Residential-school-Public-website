@@ -17,6 +17,23 @@ export default {
           ${link("Talk to Admissions", "#enquiry", "button button-blue")}
         </aside>
       </div></section>
+      <section class="section section-tint"><div class="shell cards two">
+        <article class="info-card">
+          <h2>Minimum age for entry</h2>
+          <dl class="school-schedule">
+            <div><dt>Nursery</dt><dd>3 years</dd></div>
+            <div><dt>LKG</dt><dd>4 years</dd></div>
+            <div><dt>UKG</dt><dd>5 years</dd></div>
+            <div><dt>Class I</dt><dd>6 years</dd></div>
+          </dl>
+          <p>For Class II and above, eligibility depends on completion of the previous class.</p>
+        </article>
+        <article class="info-card">
+          <h2>Documents for admission</h2>
+          <p>The prospectus lists parent and student identification and recent passport-size photos, proof of the student’s date of birth, previous school records and transfer certificate, PEN, APAAR ID and blood group details.</p>
+          <p>Confirm the checklist and accepted documents for your child’s class with the school office. Bring documents directly to the office for verification.</p>
+        </article>
+      </div></section>
       <section class="section section-tint" id="enquiry"><div class="shell split enquiry-layout">
         <div>${brief("ADMISSION ENQUIRY", "Talk to our admissions team", "Ask about class availability, entrance assessments, boarding or a campus visit.")}
           <p class="contact-line">${icon("phone")} <a href="${school.phones[0].href}">${school.phones[0].label}</a></p>
@@ -57,8 +74,12 @@ export default {
           ),
           details(
             "Where can I find the fee structure?",
-            "The published fee structure is in Application documents above. For updated fees and residential charges, please contact the admissions office.",
+            "Download the published fee structure above. Monthly fees are due by the 19th, and late payments incur a charge. Contact the office for current fees and boarding charges.",
             "fees",
+          ),
+          details(
+            "How do I request a withdrawal?",
+            "Submit written notice to the principal at least one month in advance. Complete the withdrawal formalities and clear outstanding dues before collecting the Transfer Certificate.",
           ),
           details(
             "Can I visit the campus before applying?",

@@ -1672,3 +1672,19 @@ tbody th {
     transition: none !important;
   }
 }
+
+.school-schedule {
+  margin: 0;
+}
+.school-schedule div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  border-bottom: 1px solid #dbe2ed;
+  padding: 0.65rem 0;
+}
+.school-schedule dd {
+  margin: 0;
+  font-weight: 750;
+  white-space: nowrap;
+}

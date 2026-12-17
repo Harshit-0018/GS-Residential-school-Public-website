@@ -70,7 +70,7 @@ export function components(base, route) {
     link('Enquire Now', 'admissions/#enquiry', 'button button-blue desktop-enquire', 'external') + '</div></header>';
   const footer = () => '<footer class="footer"><div class="shell"><div class="footer-grid"><div class="footer-brand">' + brand() +
     '<p>Day-cum-residential, co-educational school in Sasaram, Rohtas.</p></div>' +
-    '<div><h2>Explore</h2>' + nav(navigation.slice(1, 6)) + '</div><div><h2>Parent resources</h2>' +
+    '<div><h2>Explore</h2>' + nav(navigation.slice(1, -1)) + '</div><div><h2>Parent resources</h2>' +
     nav([['Downloads', 'downloads/'], ['Transfer Certificate', 'tc/'], ['Mandatory Public Disclosure', 'mandatory-public-disclosure/'], ['Admission form', 'assets/documents/' + documents.admissions[0][1]]]) + '</div>' +
     '<div><h2>Contact</h2><address>' + school.address + '</address><a href="' + school.phones[0].href + '">' + school.phones[0].label +
     '</a><a href="mailto:' + school.email + '">' + school.email + '</a>' + link('Directions', school.maps, 'footer-directions', 'external') + '</div></div>' +

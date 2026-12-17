@@ -10,7 +10,7 @@ export default {
 <div class="shell hero-inner">
 <p class="eyebrow hero-kicker">CBSE AFFILIATED <span></span> SASARAM, BIHAR</p>
 <h1>G.S. Residential<br>School</h1>
-<p>Day and residential education for girls and boys<br class="wide"> from Nursery to Class XII.</p>
+<p>English-medium day and residential education for girls and boys from Nursery to Class XII.</p>
 <div class="button-row">${link("Explore Admissions", "admissions/", "button button-gold")}${link("Our Campus", "campus-life/", "button button-outline", "external")}</div>
 </div>
 <div class="shell slider" hidden>
@@ -63,7 +63,7 @@ export default {
           <div class="welcome-copy">
             ${brief("WELCOME TO G.S. RESIDENTIAL SCHOOL", "Growing up at G.S.")}
             <p>Set on Malwar Road in Sasaram, G.S. Residential School brings classroom learning, sport and creative activities together in a day-cum-residential community.</p>
-            <p>Named in honour of Late Guru Charan Singh, the school is guided by the belief that education should develop character alongside academic ability.</p>
+            <p>Established in memory of Late Guru Charan Singh and Late Lalan Prasad Singh, the school began accepting student registrations in December 2014.</p>
             ${link("Our story and leadership", "about/")}
           </div>
         </div>

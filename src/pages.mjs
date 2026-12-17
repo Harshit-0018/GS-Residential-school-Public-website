@@ -2,6 +2,7 @@ import home from "./pages/home.mjs";
 import about from "./pages/about.mjs";
 import academics from "./pages/academics.mjs";
 import campusLife from "./pages/campus-life.mjs";
+import hostel from "./pages/hostel.mjs";
 import admissions from "./pages/admissions.mjs";
 import gallery from "./pages/gallery.mjs";
 import contact from "./pages/contact.mjs";
@@ -18,6 +19,7 @@ export const pages = {
   "about/": about,
   "academics/": academics,
   "campus-life/": campusLife,
+  "hostel/": hostel,
   "admissions/": admissions,
   "gallery/": gallery,
   "contact/": contact,

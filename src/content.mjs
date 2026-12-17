@@ -18,6 +18,7 @@ export const navigation = [
   ['About', 'about/'],
   ['Academics', 'academics/'],
   ['Campus Life', 'campus-life/'],
+  ['Hostel', 'hostel/'],
   ['Admissions', 'admissions/'],
   ['Gallery', 'gallery/'],
   ['Contact', 'contact/'],
@@ -36,6 +37,14 @@ export const photos = {
   stage: ['stage.jpg', 'School community members gathered on stage'],
   performance: ['celebration.jpg', 'Students taking part in a patriotic stage performance'],
   yoga: ['yoga.jpg', 'Students practising yoga together outdoors'],
+  dance: ['cultural-dance.jpg', 'Student performing in traditional dress in front of the school building'],
+  ensemble: ['cultural-ensemble.jpg', 'Students in traditional dress on the school grounds'],
+  display: ['saraswati-display.jpg', 'Decorated Saraswati display at a school celebration'],
+  tugOfWar: ['tug-of-war.jpg', 'Students competing in tug of war on the school field'],
+  race: ['track-race.jpg', 'Students racing across the school field'],
+  counselling: ['student-counselling.jpg', 'Guests on stage at a student motivation and counselling programme'],
+  gathering: ['school-gathering.jpg', 'Students and guests at an outdoor school gathering'],
+  community: ['school-community.jpg', 'Wide view of students and guests assembled on the school grounds'],
 };
 
 export const gallery = [
@@ -51,6 +60,14 @@ export const gallery = [
   ['ceremony', 'On the school steps', 'Events'],
   ['sports', 'House parade', 'Sports'],
   ['stage', 'An occasion on stage', 'Events'],
+  ['dance', 'Cultural performance', 'Events'],
+  ['ensemble', 'Traditional dress at school', 'Events'],
+  ['display', 'Saraswati display', 'Events'],
+  ['tugOfWar', 'Tug of war', 'Sports'],
+  ['race', 'Track race', 'Sports'],
+  ['counselling', 'Student motivation and counselling', 'Events'],
+  ['gathering', 'Outdoor school gathering', 'Events'],
+  ['community', 'School community on the grounds', 'Events'],
 ];
 
 export const documents = {
@@ -81,15 +98,15 @@ export const stages = [
   ['Early Years', 'Nursery & Kindergarten', 'Play, conversation and hands-on activities help children build early language, number and social skills.', 'spark'],
   ['Primary School', 'Classes I–V', 'Children develop reading, writing and numeracy while exploring the world through classroom activities.', 'book'],
   ['Middle School', 'Classes VI–VIII', 'Students build independent study habits and connect ideas across languages, mathematics, science and social studies.', 'compass'],
-  ['Secondary & Senior Secondary', 'Classes IX–XII', 'Students deepen their subject knowledge and prepare for board examinations and further study. Ask the office about upper-school subject options.', 'grad'],
+  ['Secondary School', 'Classes IX–X', 'Students deepen their subject knowledge and prepare for the Class X board examinations.', 'grad'],
+  ['Senior Secondary School', 'Classes XI–XII', 'Students build on their secondary education and prepare for board examinations and further study. Ask the school office about subject options.', 'grad'],
 ];
 
 export const admissionSteps = [
-  ['Submit the admission form', 'Download and complete the form, then submit it with the required documents at the school office.'],
-  ['Attend the entrance assessment', 'The school office will explain the assessment requirements and share the schedule for the class you are applying to.'],
-  ['Receive the selection decision', 'The school reviews the assessment as part of its admission decision.'],
-  ['Complete document verification', 'Bring the documents requested by the office. These may include proof of age, a previous marksheet and a transfer certificate, where applicable.'],
-  ['Confirm admission', 'Complete the fee payment at the school office and receive confirmation of enrolment.'],
+  ['Register at the school office', 'Submit the prescribed registration form. Registration is required before assessment and is valid for 30 days.'],
+  ['Attend the entrance assessment', 'Nursery, LKG and UKG have an oral assessment. Applicants to Class I and above take a written examination worth 100 marks, with 40 marks required to qualify.'],
+  ['Check the selection result', 'Admission depends on eligibility, the assessment result and seat availability.'],
+  ['Complete admission within 10 days', 'If selected, complete the admission formalities and submit the required documents within 10 days of the result.'],
 ];
 
 export const legacyRoutes = {
