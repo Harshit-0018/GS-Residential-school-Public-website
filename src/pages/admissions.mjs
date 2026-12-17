@@ -7,7 +7,9 @@ export default {
   description:
     "Find out how to apply, download the school’s admission form and contact the admissions office.",
   render: ({ masthead, brief, link, documentGroup, accordion, url }, options) => `
-      ${masthead("Admissions", "Your journey starts here", "Find out how to apply and talk with the admissions office about joining G.S. Residential School.", "assembly")}
+      ${masthead("Admissions", "Join G.S. Residential School", "Find out how to apply, what to bring and how to contact the admissions team.", "sportsGround",
+        link("How to apply", "#how-to-apply", "button button-gold") +
+        link("Send an enquiry", "#enquiry", "button button-outline"))}
       <section class="section"><div class="shell split admissions-layout" id="how-to-apply">
         <div>${brief("HOW TO APPLY", "The admission process", "Applications are submitted at the school office. Ask the admissions team about class availability, dates and requirements.")}
           <ol class="steps">${admissionSteps.map(([title, description]) => `<li><h3>${title}</h3><p>${description}</p></li>`).join("")}</ol>
@@ -17,7 +19,9 @@ export default {
           ${link("Talk to Admissions", "#enquiry", "button button-blue")}
         </aside>
       </div></section>
-      <section class="section section-tint"><div class="shell cards two">
+      <section class="section section-tint"><div class="shell">
+      ${brief("BEFORE YOU APPLY", "Eligibility and documents")}
+      <div class="cards two admission-requirements">
         <article class="info-card">
           <h2>Minimum age for entry</h2>
           <dl class="school-schedule">
@@ -33,8 +37,8 @@ export default {
           <p>The prospectus lists parent and student identification and recent passport-size photos, proof of the student’s date of birth, previous school records and transfer certificate, PEN, APAAR ID and blood group details.</p>
           <p>Confirm the checklist and accepted documents for your child’s class with the school office. Bring documents directly to the office for verification.</p>
         </article>
-      </div></section>
-      <section class="section section-tint" id="enquiry"><div class="shell split enquiry-layout">
+      </div></div></section>
+      <section class="section" id="enquiry"><div class="shell split enquiry-layout">
         <div>${brief("ADMISSION ENQUIRY", "Talk to our admissions team", "Ask about class availability, entrance assessments, boarding or a campus visit.")}
           <p class="contact-line">${icon("phone")} <a href="${school.phones[0].href}">${school.phones[0].label}</a></p>
           <p class="contact-line">${icon("mail")} <a href="mailto:${school.email}">${school.email}</a></p>
@@ -62,7 +66,7 @@ export default {
           <p class="form-status" role="status" hidden></p>
         </form>
       </div></section>
-      <section class="section"><div class="shell split"><div>${brief("FREQUENTLY ASKED QUESTIONS", "Before you apply")}</div>
+      <section class="section section-tint"><div class="shell split"><div>${brief("FREQUENTLY ASKED QUESTIONS", "Application and fees")}</div>
         ${accordion([
           details(
             "Where do I submit the application?",

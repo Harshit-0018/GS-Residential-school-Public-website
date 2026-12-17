@@ -24,7 +24,28 @@ export const navigation = [
   ['Contact', 'contact/'],
 ];
 
+export const schoolPhotography = [
+  ['classicalDance', 'classical-dance.jpg', 'Classical dance on stage', 'Culture', 'A student in red performs a classical dance on the school stage'],
+  ['danceGesture', 'classical-dance-gesture.jpg', 'A moment from the dance recital', 'Culture', 'A student in red raises one arm during a classical dance performance'],
+  ['culturalGroup', 'cultural-group.jpg', 'Traditional costumes outdoors', 'Culture', 'Students in orange and red costumes gather outdoors before a school performance'],
+  ['martialArts', 'martial-arts-team.jpg', 'Martial arts group portrait', 'Sports', 'Students in white martial arts uniforms pose with school staff on stage'],
+  ['martialArtsBelts', 'martial-arts-belts.jpg', 'Students in martial arts uniforms', 'Sports', 'Students wearing coloured martial arts belts kneel in front of classmates and staff'],
+  ['fieldTeams', 'field-teams.jpg', 'Teams gathering on the field', 'Sports', 'Students in blue and red stand in lines on the school sports field'],
+  ['fieldLineup', 'field-lineup.jpg', 'Sports field lineup', 'Sports', 'A side view of students in blue and red lined up beside a marked track'],
+  ['sportsGround', 'sports-ground.jpg', 'Sports gathering with the campus behind', 'Sports', 'Students line up across the playing field with the school building in the background'],
+  ['labBenches', 'lab-benches.jpg', 'Laboratory benches and workstations', 'Learning', 'Rows of science laboratory benches with sinks and shelving'],
+  ['labStorage', 'lab-equipment-storage.jpg', 'Laboratory equipment shelves', 'Learning', 'Wooden shelves holding equipment in a school science lab'],
+  ['labSink', 'lab-sink.jpg', 'Science laboratory work area', 'Learning', 'A science lab bench with a white sink, taps and demonstration equipment'],
+  ['stagePerformers', 'cultural-stage-performers.jpg', 'Students performing in traditional dress', 'Culture', 'Students in bright costumes perform at the front of the covered school stage'],
+  ['stageWide', 'cultural-stage-wide.jpg', 'School cultural programme', 'Culture', 'A wide view of costumed students and adults gathered on the school stage'],
+  ['stageEnsemble', 'cultural-stage-ensemble.jpg', 'Cultural programme ensemble', 'Culture', 'Groups of students in uniform and traditional dress share the school stage'],
+  ['labApparatus', 'lab-apparatus.jpg', 'Practical science equipment', 'Learning', 'Experiment apparatus arranged on a long laboratory workbench'],
+  ['rangoliTeam', 'rangoli-team.jpg', 'Students with their finished rangoli', 'Culture', 'Students and staff gather behind a large colourful rangoli'],
+  ['rangoliWork', 'rangoli-in-progress.jpg', 'Making a rangoli together', 'Culture', 'Students in coloured house shirts work together on a rangoli design'],
+];
+
 export const photos = {
+  ...Object.fromEntries(schoolPhotography.map(([key, file, , , alt]) => [key, [file, alt]])),
   campus: ['campus.jpg', 'Red school buildings beside the landscaped campus courtyard'],
   grounds: ['campus-life.jpg', 'The main school building viewed across the sports ground'],
   parade: ['school-life.jpg', 'Students marching with flags in front of the school building'],
@@ -50,6 +71,7 @@ export const photos = {
 };
 
 export const gallery = [
+  ...schoolPhotography.map(([key, , label, category]) => [key, label, category]),
   ['parade', 'School parade', 'Events'],
   ['athletics', 'Together on the field', 'Sports'],
   ['artwork', 'Student work on display', 'Events'],

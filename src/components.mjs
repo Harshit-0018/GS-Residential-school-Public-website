@@ -43,10 +43,12 @@ export function components(base, route) {
   const brand = () => '<a class="brand" href="' + url() + '"><img src="' + url('assets/photos/crest.png') + '" alt="" width="58" height="58"><span><strong>G.S. Residential School</strong><small>SASARAM • BIHAR</small></span></a>';
   const brief = (eyebrow, heading, description = '') =>
     '<div class="section-intro"><p class="eyebrow">' + eyebrow + '</p><h2>' + heading + '</h2>' + (description ? '<p>' + description + '</p>' : '') + '</div>';
-  const masthead = (kicker, heading, description, imageKey) =>
-    '<section class="masthead' + (imageKey ? ' has-image' : '') + '">' + (imageKey ? photo(imageKey, 'class="masthead-photo" fetchpriority="high"') : '') +
-    '<div class="shell masthead-copy"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="' + url() + '">Home</a>' + icon('chevron') +
-    '<span>' + kicker + '</span></nav><h1>' + heading + '</h1><p>' + description + '</p></div></section>';
+  const masthead = (kicker, heading, description, imageKey, actions = '') =>
+    '<section class="masthead' + (imageKey ? ' has-image' : '') + '"><div class="shell masthead-layout">' +
+    '<div class="masthead-copy"><nav class="breadcrumb" aria-label="Breadcrumb"><a href="' + url() + '">Home</a>' + icon('chevron') +
+    '<span aria-current="page">' + kicker + '</span></nav><h1>' + heading + '</h1><p>' + description + '</p>' +
+    (actions ? '<div class="button-row masthead-actions">' + actions + '</div>' : '') + '</div>' +
+    (imageKey ? photo(imageKey, 'class="masthead-photo" fetchpriority="high"') : '') + '</div></section>';
   const accordion = (items) => '<div class="accordion">' + items.map(([title, body, id]) =>
     '<details' + (id ? ' id="' + id + '"' : '') + '><summary>' + title + '</summary><div class="detail-copy">' + body + '</div></details>').join('') + '</div>';
   const galleryGrid = (entries = gallery) => '<div class="gallery-grid">' + entries.map(([key, label, category]) =>

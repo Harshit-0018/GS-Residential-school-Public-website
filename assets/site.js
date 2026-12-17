@@ -32,6 +32,7 @@ window.addEventListener('hashchange', openLinkedDetails);
 const filters = [...document.querySelectorAll('[data-category-filter]')];
 const figures = [...document.querySelectorAll('.gallery-item')];
 const galleryStatus = document.querySelector('[data-gallery-status]');
+if (galleryStatus) galleryStatus.textContent = figures.length + ' photos shown';
 
 for (const button of filters) {
   button.addEventListener('click', () => {

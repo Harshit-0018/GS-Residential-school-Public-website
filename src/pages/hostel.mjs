@@ -2,17 +2,19 @@ import { icon } from "../components.mjs";
 
 const campusPhotos = [
   ["grounds", "School campus and playground", "Campus"],
-  ["tugOfWar", "Team sports on the school field", "Sports"],
-  ["dance", "Cultural activities at school", "Events"],
+  ["fieldTeams", "Students gathering for sports", "Sports"],
+  ["rangoliTeam", "Students with their finished rangoli", "Culture"],
 ];
 
 export default {
   title: "Hostel and Boarding",
   description: "Explore boarding at G.S. Residential School in Sasaram, see the school campus and contact the office about hostel places and facilities.",
   render: ({ masthead, brief, link, galleryGrid, accordion, lightbox }) => `
-    ${masthead("Hostel", "Hostel and boarding", "A residential option for families choosing G.S. Residential School in Sasaram.", "grounds")}
+    ${masthead("Hostel", "Hostel and boarding", "Explore residential life at G.S. and find out how to visit the campus or enquire about a place.", "grounds",
+      link("Ask about boarding", "admissions/#enquiry", "button button-gold") +
+      link("Plan a hostel visit", "#hostel-visit", "button button-outline"))}
     <section class="section">
-      <div class="shell split">
+      <div class="shell split hostel-overview">
         <div>
           ${brief("RESIDENTIAL LIFE", "Boarding at G.S.", "The school offers a hostel for students who live on campus. The admissions office can help you understand the facilities and daily arrangements before you apply.")}
         </div>
@@ -20,7 +22,7 @@ export default {
           <span class="card-icon">${icon("home")}</span>
           <h2>Hostel enquiries</h2>
           <p>Contact the school for current hostel availability, eligible classes, boarding charges and visit arrangements.</p>
-          ${link("Ask about hostel admission", "admissions/#enquiry", "button button-blue")}
+          ${link("Contact the school office", "contact/")}
         </article>
       </div>
     </section>
@@ -33,7 +35,7 @@ export default {
         ${galleryGrid(campusPhotos)}
       </div>
     </section>
-    <section class="section">
+    <section class="section" id="hostel-visit">
       <div class="shell split">
         ${brief("FOR FAMILIES", "Planning a hostel visit")}
         ${accordion([

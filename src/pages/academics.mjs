@@ -6,7 +6,7 @@ export default {
   description:
     "See the learning stages from Nursery to Class XII and find school guidelines for students and families.",
   render: ({ masthead, brief, accordion, link }) => `
-      ${masthead("Academics", "Learning at every stage", "English-medium CBSE education from Nursery to Class XII, with an emphasis on reading, writing and spoken English.", "artwork")}
+      ${masthead("Academics", "Learning at every stage", "English-medium CBSE education from Nursery to Class XII, with an emphasis on reading, writing and spoken English.", "labSink")}
       <section class="section"><div class="shell">${brief("LEARNING STAGES", "From early years to senior secondary")}
         <div class="cards two">${stages.map(([title, years, text, symbol], index) => `<article class="info-card" id="stage-${index + 1}"><span class="card-icon">${icon(symbol)}</span><p class="eyebrow">${years}</p><h3>${title}</h3><p>${text}</p></article>`).join("")}</div></div></section>
       <section class="section section-tint"><div class="shell split">

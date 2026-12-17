@@ -14,6 +14,10 @@ export default {
           <article class="info-card"><span class="card-icon">${icon("trophy")}</span><h3>Sport and play</h3><p>The school has a cricket academy, indoor and outdoor sports, karate, archery, basketball and volleyball. Junior students have a dedicated children’s park.</p></article>
         </div><div class="section-actions">${link("Watch the campus inspection video", school.inspectionVideo, "text-link", "play")}</div>
       </div></section>
+      <section class="section"><div class="shell">
+        <div class="section-heading">${brief("SCIENCE FACILITIES", "Inside the laboratories", "See the school’s workbenches, equipment and practical science spaces.")}</div>
+        ${galleryGrid([["labBenches", "Laboratory workstations", "Learning"], ["labStorage", "Equipment shelves", "Learning"], ["labApparatus", "Practical science equipment", "Learning"]])}
+      </div></section>
       <section class="section section-tint"><div class="shell">
         <div class="section-heading">${brief("SPORTS & ACTIVITIES", "Students in action")}${link("View the Gallery", "gallery/")}</div>
         ${galleryGrid([["tugOfWar", "Tug of war", "Sports"], ["race", "Track race", "Sports"], ["dance", "Cultural performance", "Events"]])}
