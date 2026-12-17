@@ -52,10 +52,10 @@ export function components(base, route) {
   const accordion = (items) => '<div class="accordion">' + items.map(([title, body, id]) =>
     '<details' + (id ? ' id="' + id + '"' : '') + '><summary>' + title + '</summary><div class="detail-copy">' + body + '</div></details>').join('') + '</div>';
   const galleryGrid = (entries = gallery) => '<div class="gallery-grid">' + entries.map(([key, label, category]) =>
-    '<figure class="gallery-item" data-category="' + category + '"><a class="gallery-photo" href="' +
+    '<figure class="gallery-item" data-category="' + escape(category) + '"><a class="gallery-photo" href="' +
     url('assets/photos/' + photos[key][0]) + '" data-photo data-caption="' + escape(label) + '">' +
-    photo(key, 'loading="lazy" decoding="async"') + '<span class="expand-icon">' + icon('expand') + '</span></a><figcaption><span>' + category +
-    '</span><strong>' + label + '</strong></figcaption></figure>').join('') + '</div>';
+    photo(key, 'loading="lazy" decoding="async"') + '<span class="expand-icon">' + icon('expand') + '</span></a><figcaption><span>' + escape(category) +
+    '</span><strong>' + escape(label) + '</strong></figcaption></figure>').join('') + '</div>';
   const visit = () => '<section class="visit"><div class="shell visit-inner"><div><p class="eyebrow">ADMISSIONS & CAMPUS VISITS</p>' +
     '<h2>Come see G.S. for yourself.</h2><p>Talk to the admissions office about joining the school or arranging a campus visit.</p></div><div class="button-row">' +
     link('Enquire about admission', 'admissions/#enquiry', 'button button-gold') + link('Get directions', school.maps, 'button button-outline', 'external') + '</div></div></section>';

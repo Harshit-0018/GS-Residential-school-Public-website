@@ -25,6 +25,18 @@ export const navigation = [
 ];
 
 export const schoolPhotography = [
+  ['clayZoo', 'clay-zoo.jpg', 'Clay animal collection', 'Arts & Crafts', 'Coloured clay models of a giraffe, ladybird, lion, elephant and squirrel'],
+  ['clayWovenBasket', 'clay-woven-basket.jpg', 'Woven-style clay basket', 'Arts & Crafts', 'Brown clay basket with a moulded handle and small colourful pieces inside'],
+  ['clayGreenBasket', 'clay-green-basket.jpg', 'Green basket with clay fruit', 'Arts & Crafts', 'Small green basket holding colourful clay fruit'],
+  ['clayBlueBasket', 'clay-blue-basket.jpg', 'Blue basket with clay flowers', 'Arts & Crafts', 'Blue clay basket with a purple handle and brightly coloured flowers'],
+  ['clayWildlife', 'clay-wildlife.jpg', 'Lion, panda and other clay animals', 'Arts & Crafts', 'Handmade clay lion, panda, bird, fish and green snake'],
+  ['clayGanesha', 'clay-ganesha.jpg', 'Clay Ganesha figurine', 'Arts & Crafts', 'Colourful clay figurine of Ganesha on a dark round base'],
+  ['claySmallBaskets', 'clay-small-baskets.jpg', 'Three miniature fruit baskets', 'Arts & Crafts', 'Three small clay baskets filled with individually shaped fruit'],
+  ['clayFruitBaskets', 'clay-fruit-baskets.jpg', 'Colourful clay fruit baskets', 'Arts & Crafts', 'Three clay fruit baskets with brown, pink and blue-green handles'],
+  ['clayBirds', 'clay-birds.jpg', 'Clay bird models', 'Arts & Crafts', 'Brightly coloured clay birds arranged side by side on a wooden board'],
+  ['clayDisplay', 'clay-display.jpg', 'Clay animals and basket display', 'Arts & Crafts', 'Clay giraffe, lion and miniature basket displayed near a window'],
+  ['clayFruitModels', 'clay-fruit-models.jpg', 'Fruit models and miniature bowl', 'Arts & Crafts', 'Two red clay fruits with green leaves beside a small brown bowl'],
+  ['clayRedFruit', 'clay-red-fruit.jpg', 'Close-up of clay fruit', 'Arts & Crafts', 'Two round red clay fruits joined by a green stem with a leaf'],
   ['classicalDance', 'classical-dance.jpg', 'Classical dance on stage', 'Culture', 'A student in red performs a classical dance on the school stage'],
   ['danceGesture', 'classical-dance-gesture.jpg', 'A moment from the dance recital', 'Culture', 'A student in red raises one arm during a classical dance performance'],
   ['culturalGroup', 'cultural-group.jpg', 'Traditional costumes outdoors', 'Culture', 'Students in orange and red costumes gather outdoors before a school performance'],
@@ -48,6 +60,8 @@ export const photos = {
   ...Object.fromEntries(schoolPhotography.map(([key, file, , , alt]) => [key, [file, alt]])),
   campus: ['campus.jpg', 'Red school buildings beside the landscaped campus courtyard'],
   campusFront: ['principal-welcome.jpg', 'Front entrance and landscaped grounds of G.S. Residential School'],
+  founderGuruCharan: ['founder-guru-charan-singh.jpg', 'Late Guru Charan Singh seated with a walking stick'],
+  founderLalanPrasaad: ['founder-lalan-prasaad-singh.jpg', 'Portrait of Late Lalan Prasaad Singh'],
   chairman: ['chairman.jpg', 'Mr. Brajesh Kumar Singh'],
   director: ['director.jpg', 'Mr. Mithilesh Kumar Singh'],
   principal: ['principal.jpg', 'Mrs. Ganga Gurung'],

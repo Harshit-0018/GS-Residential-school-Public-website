@@ -1698,7 +1698,7 @@ tbody th {
 .campus-front-photo {
   position: relative;
   overflow: hidden;
-  aspect-ratio: 2.85;
+  aspect-ratio: 2.6;
 }
 .welcome-photo .campus-front-photo img {
   position: absolute;
@@ -1707,7 +1707,39 @@ tbody th {
   height: auto;
   aspect-ratio: auto;
   top: 0;
-  transform: translateY(-76.1%);
+  transform: translateY(-74.55%);
+}
+.founder-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 16rem));
+  gap: clamp(0.8rem, 3vw, 2rem);
+  margin-top: 2rem;
+}
+.founder-card {
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--cream);
+}
+.founder-card img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: contain;
+  background: var(--deep);
+}
+.founder-card figcaption {
+  color: var(--navy);
+  font-size: clamp(0.9rem, 2vw, 1.14rem);
+  font-weight: 750;
+  padding: clamp(0.65rem, 2vw, 1rem);
+}
+.photo-library .gallery-item[data-category="Arts & Crafts"] .gallery-photo {
+  background: var(--cream);
+}
+.photo-library .gallery-item[data-category="Arts & Crafts"] .gallery-photo img {
+  object-fit: contain;
 }
 .hero-gallery img[src$="/director.jpg"] {
   object-position: center 22%;
