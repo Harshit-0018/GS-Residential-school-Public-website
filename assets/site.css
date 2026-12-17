@@ -1725,9 +1725,9 @@ tbody th {
 .founder-card img {
   display: block;
   width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: contain;
-  background: var(--deep);
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: center top;
 }
 .founder-card figcaption {
   color: var(--navy);
