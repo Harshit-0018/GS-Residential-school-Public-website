@@ -26,9 +26,7 @@ Run `npm run build` and publish the contents of `dist/`. The default build prepa
 
 The canonical domain defaults to `https://gsresidentialschool.in/`. Set `SITE_URL` to the final HTTPS address if deploying under a different domain or subdirectory.
 
-## Transfer certificates
 
-The current WordPress website delegates transfer certificate searches to its school service provider. For continuity during the domain cutover, ask the provider for the supported lookup URL or keep the old lookup on a separate hostname. Set that HTTPS address as `TRANSFER_CERTIFICATE_URL` and rebuild. Until the URL is configured, the public transfer certificate page routes families to the school office. The repository contains no student records.
 
 ## Updating school information
 
