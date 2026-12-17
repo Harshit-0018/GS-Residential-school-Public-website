@@ -61,7 +61,7 @@ export const photos = {
   campus: ['campus.jpg', 'Red school buildings beside the landscaped campus courtyard'],
   campusFront: ['principal-welcome.jpg', 'Front entrance and landscaped grounds of G.S. Residential School'],
   founderGuruCharan: ['founder-guru-charan-singh.jpg', 'Late Guru Charan Singh seated with a walking stick'],
-  founderLalanPrasaad: ['founder-lalan-prasaad-singh.jpg', 'Portrait of Late Lalan Prasaad Singh'],
+  founderLalanPrasad: ['founder-lalan-prasad-singh.jpg', 'Portrait of Late Lalan Prasad Singh'],
   chairman: ['chairman.jpg', 'Mr. Brajesh Kumar Singh'],
   director: ['director.jpg', 'Mr. Mithilesh Kumar Singh'],
   principal: ['principal.jpg', 'Mrs. Ganga Gurung'],
@@ -127,7 +127,6 @@ export const documents = {
     ['Fire safety certificate', 'fire-safety.pdf'],
   ],
   academic: [
-    ['Fee structure (2026–27)', 'fee-structure.pdf'],
     ['Academic calendar', 'academic-calendar.pdf'],
     ['School Management Committee', 'management-committee.pdf'],
     ['Parent–Teacher Association', 'parent-teacher-association.pdf'],

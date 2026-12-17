@@ -78,7 +78,7 @@ export default {
           <div class="welcome-copy">
             ${brief("WELCOME TO G.S. RESIDENTIAL SCHOOL", "Growing up at G.S.")}
             <p>Set on Malwar Road in Sasaram, G.S. Residential School brings classroom learning, sport and creative activities together in a day-cum-residential community.</p>
-            <p>Established in memory of Late Guru Charan Singh and Late Lalan Prasaad Singh, the school began accepting student registrations in December 2014.</p>
+            <p>Established in memory of Late Guru Charan Singh and Late Lalan Prasad Singh, the school began accepting student registrations in December 2014.</p>
             ${link("Our story and leadership", "about/#leadership")}
           </div>
         </div>

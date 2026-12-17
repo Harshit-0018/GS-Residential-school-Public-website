@@ -2,7 +2,7 @@ import { icon } from "../components.mjs";
 
 const founders = [
   ["founderGuruCharan", "Late Guru Charan Singh"],
-  ["founderLalanPrasaad", "Late Lalan Prasaad Singh"],
+  ["founderLalanPrasad", "Late Lalan Prasad Singh"],
 ];
 
 const leadership = [
@@ -41,7 +41,7 @@ export default {
       <section class="section"><div class="shell welcome-grid">
         <figure class="welcome-photo">${photo("grounds", 'loading="lazy" decoding="async"')}<figcaption>${icon("pin")} G.S. Residential School, Sasaram</figcaption></figure>
         <div class="welcome-copy">${brief("OUR SCHOOL", "An education grounded in character.")}
-          <p>G.S. Residential School was established in memory of Late Guru Charan Singh and his son, Late Lalan Prasaad Singh, of Moresarai, Sasaram. The school began accepting student registrations on 22 December 2014.</p>
+          <p>G.S. Residential School was established in memory of Late Guru Charan Singh and his son, Late Lalan Prasad Singh, of Moresarai, Sasaram. The school began accepting student registrations on 22 December 2014.</p>
           <p>Today the school is a CBSE-affiliated, English-medium day and residential school serving Nursery to Class XII. Students learn through classroom study, technology, sports and creative activities.</p>
           ${link("View CBSE and school records", "mandatory-public-disclosure/")}
         </div></div></section>
