@@ -43,6 +43,8 @@ export const photos = {
   tugOfWar: ['tug-of-war.jpg', 'Students competing in tug of war on the school field'],
   race: ['track-race.jpg', 'Students racing across the school field'],
   counselling: ['student-counselling.jpg', 'Guests on stage at a student motivation and counselling programme'],
+  paradeWide: ['school-parade-wide.jpg', 'Students in white uniforms marching with flags outside the school building'],
+  studentLeaders: ['student-leaders.jpg', 'Students wearing leadership sashes gather with a guest on stage'],
   gathering: ['school-gathering.jpg', 'Students and guests at an outdoor school gathering'],
   community: ['school-community.jpg', 'Wide view of students and guests assembled on the school grounds'],
 };

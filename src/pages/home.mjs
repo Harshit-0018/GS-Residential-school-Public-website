@@ -1,26 +1,46 @@
-import { gallery, school, stages } from "../content.mjs";
+import { stages } from "../content.mjs";
 import { icon } from "../components.mjs";
+
+const heroPhotos = [
+  ["counselling", "Director Shri Mithilesh Kumar Singh at a student counselling programme"],
+  ["paradeWide", "School parade on the Sasaram campus"],
+  ["studentLeaders", "Student leaders at a school event"],
+  ["tugOfWar", "Tug of war on the school field"],
+  ["dance", "Cultural performance on campus"],
+];
+
+const campusHighlights = [
+  ["tugOfWar", "Tug of war", "Sports"],
+  ["dance", "Cultural performance", "Events"],
+  ["community", "School gathering", "Events"],
+];
+
 export default {
   title: "G.S. Residential School | Sasaram, Bihar",
   description:
     "Explore G.S. Residential School, a co-educational day-cum-residential school in Sasaram, Bihar. Find admission information, campus life and parent resources.",
   render: ({ url, link, photo, brief, galleryGrid, visit, lightbox }) => `
-      <section class="hero" aria-label="Life at G.S.">
-<div class="hero-image">${["parade", "athletics", "performance"].map((key, i) => photo(key, i ? 'hidden loading="lazy"' : 'fetchpriority="high"')).join("")}</div>
-<div class="shell hero-inner">
-<p class="eyebrow hero-kicker">CBSE AFFILIATED <span></span> SASARAM, BIHAR</p>
-<h1>G.S. Residential<br>School</h1>
-<p>English-medium day and residential education for girls and boys from Nursery to Class XII.</p>
-<div class="button-row">${link("Explore Admissions", "admissions/", "button button-gold")}${link("Our Campus", "campus-life/", "button button-outline", "external")}</div>
-</div>
-<div class="shell slider" hidden>
-<button type="button" aria-label="Previous campus photo">${icon("arrow")}</button>
-<button type="button" aria-label="Next campus photo">${icon("arrow")}</button>
-<button type="button" class="slider-rotation">Pause</button>
-<span aria-live="off">School parade</span>
-</div>
-</section>
-<section class="quick-band" aria-label="Quick links">
+      <section class="hero" aria-labelledby="home-heading">
+        <div class="shell hero-layout">
+          <div class="hero-inner">
+            <p class="eyebrow hero-kicker">CBSE affiliated <span></span> Sasaram, Bihar</p>
+            <h1 id="home-heading">G.S. Residential School</h1>
+            <p>English-medium day and residential education for girls and boys from Nursery to Class XII.</p>
+            <div class="button-row">
+              ${link("Explore admissions", "admissions/", "button button-gold")}
+              ${link("Discover our campus", "campus-life/", "button button-outline")}
+            </div>
+          </div>
+          <div class="hero-gallery" data-hero-gallery>
+            ${heroPhotos.map(([key, caption], index) => `
+              <figure${index ? " hidden" : ""}>
+                ${photo(key, index ? 'decoding="async"' : 'fetchpriority="high"')}
+                <figcaption>${caption}</figcaption>
+              </figure>`).join("")}
+          </div>
+        </div>
+      </section>
+      <section class="quick-band" aria-label="Quick links">
         <div class="shell quick-grid">
           ${[
             [
@@ -36,12 +56,7 @@ export default {
               "Forms, fees and calendar",
               "downloads/",
             ],
-            [
-              "file",
-              "Public Disclosure",
-              "CBSE records and documents",
-              "mandatory-public-disclosure/",
-            ],
+            ["home", "Hostel", "Boarding and campus visits", "hostel/"],
           ]
             .map(
               ([symbol, title, description, path]) => `
@@ -74,7 +89,7 @@ export default {
       <section class="section section-tint">
         <div class="shell">
           <div class="section-heading">${brief("LEARNING AT G.S.", "Explore our classes", "Find out what learning looks like as students progress through the school.")}${link("Explore Academics", "academics/")}</div>
-          <div class="cards four">
+          <div class="cards home-stages">
             ${stages.map(([title, years, text, symbol], index) => `<a class="info-card stage-card" href="${url("academics/#stage-" + (index + 1))}"><span class="card-icon">${icon(symbol)}</span><p class="eyebrow">${years}</p><h3>${title}</h3><p>${text}</p><span class="stage-arrow">${icon("arrow")}</span></a>`).join("")}
           </div>
         </div>
@@ -82,7 +97,7 @@ export default {
       <section class="section">
         <div class="shell">
           <div class="section-heading">${brief("LIFE ON CAMPUS", "Campus highlights", "A look at the activities, events and everyday moments that bring our school community together.")}${link("Explore the Gallery", "gallery/")}</div>
-          ${galleryGrid([gallery[1], gallery[2], gallery[4]])}
+          ${galleryGrid(campusHighlights)}
         </div>
       </section>
       ${visit()}${lightbox()}`,

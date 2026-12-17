@@ -101,52 +101,28 @@ emailForm?.addEventListener('submit', (event) => {
   status.textContent = 'Send the draft from your email app. You can also email ' + emailForm.dataset.email + ' directly.';
   window.location.href = 'mailto:' + emailForm.dataset.email + '?subject=' + subject + '&body=' + body;
 });
-const slider = document.querySelector('.slider');
-if (slider) {
-  const images = [...document.querySelectorAll('.hero-image img')];
-  const captions = ['School parade', 'Sports on the field', 'On the school stage'];
-  const [previous, next, rotation] = slider.querySelectorAll('button');
-  const caption = slider.querySelector('span');
+const heroGallery = document.querySelector('[data-hero-gallery]');
+if (heroGallery) {
+  const slides = [...heroGallery.querySelectorAll('figure')];
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  let rotating = !reducedMotion.matches;
   let current = 0;
   let timer;
 
-  function changePhoto(step, announce = false) {
-    current = (current + step + images.length) % images.length;
-    images.forEach((image, index) => {
-      image.hidden = index !== current;
-    });
-    caption.setAttribute('aria-live', announce ? 'polite' : 'off');
-    caption.textContent = captions[current];
-  }
-
   function scheduleRotation() {
     clearInterval(timer);
-    rotation.textContent = rotating ? 'Pause' : 'Play';
-    rotation.setAttribute('aria-label', rotating ? 'Pause automatic photo rotation' : 'Play automatic photo rotation');
-    if (rotating && !document.hidden) {
-      timer = setInterval(() => changePhoto(1), 6000);
-    }
+    if (reducedMotion.matches || document.hidden) return;
+
+    timer = setInterval(() => {
+      const next = (current + 1) % slides.length;
+      const image = slides[next].querySelector('img');
+      if (!image.complete || !image.naturalWidth) return;
+      slides[current].hidden = true;
+      slides[next].hidden = false;
+      current = next;
+    }, 4000);
   }
 
-  previous.addEventListener('click', () => {
-    changePhoto(-1, true);
-    scheduleRotation();
-  });
-  next.addEventListener('click', () => {
-    changePhoto(1, true);
-    scheduleRotation();
-  });
-  rotation.addEventListener('click', () => {
-    rotating = !rotating;
-    scheduleRotation();
-  });
-  reducedMotion.addEventListener('change', () => {
-    rotating = !reducedMotion.matches;
-    scheduleRotation();
-  });
+  reducedMotion.addEventListener('change', scheduleRotation);
   document.addEventListener('visibilitychange', scheduleRotation);
   scheduleRotation();
-  slider.hidden = false;
 }
