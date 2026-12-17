@@ -57,9 +57,9 @@ for (const [route, page] of Object.entries(activePages)) {
     '@type': 'School',
     name: school.name,
     url: canonical(''),
-    logo: canonical('assets/photos/crest.png'),
+    logo: canonical('assets/photos/school-crest.jpg'),
     email: school.email,
-    telephone: '+91 77838 10104',
+    telephone: school.phones.map(({ label }) => label),
     address: {
       '@type': 'PostalAddress',
       streetAddress: 'Malwar Road, near Toll Plaza',
@@ -84,7 +84,7 @@ ${page.noIndex ? '<meta name="robots" content="noindex">' : '<link rel="canonica
 <meta property="og:description" content="${description}">
 <meta property="og:url" content="${canonicalUrl}">
 <meta property="og:image" content="${escape(canonical('assets/photos/parade.jpg'))}">
-<link rel="icon" href="${base}assets/photos/crest.png" type="image/png">
+<link rel="icon" href="${base}assets/photos/school-crest.jpg" type="image/jpeg">
 <link rel="stylesheet" href="${base}assets/site.css">
 <script src="${base}assets/site.js" defer></script>
 ${structuredData}

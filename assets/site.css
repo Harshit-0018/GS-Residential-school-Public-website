@@ -1683,3 +1683,122 @@ tbody th {
     grid-template-columns: 1fr;
   }
 }
+
+.site-header .brand {
+  min-width: 0;
+}
+.site-header .brand img {
+  width: 66px;
+  height: 66px;
+  flex: none;
+}
+.site-header .brand strong {
+  font-size: clamp(1.22rem, 1.95vw, 1.72rem);
+}
+.campus-front-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 2.85;
+}
+.welcome-photo .campus-front-photo img {
+  position: absolute;
+  width: 168%;
+  max-width: none;
+  height: auto;
+  aspect-ratio: auto;
+  top: 0;
+  transform: translateY(-76.1%);
+}
+.hero-gallery img[src$="/director.jpg"] {
+  object-position: center 22%;
+}
+.leadership-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 2rem;
+}
+.leadership-card,
+.leadership-letter {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.leadership-card {
+  overflow: hidden;
+}
+.leadership-card img,
+.leadership-letter img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center 27%;
+}
+.leadership-card > div {
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+}
+.leadership-card h3 {
+  font-size: clamp(1.05rem, 2vw, 1.32rem);
+  margin-top: 0.55rem;
+}
+.leadership-card .text-link {
+  margin-top: 0.7rem;
+}
+.leadership-letters {
+  display: grid;
+  gap: 2rem;
+}
+.leadership-letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  align-items: start;
+  gap: clamp(1.4rem, 4vw, 3rem);
+  padding: clamp(1.2rem, 4vw, 3rem);
+}
+.leadership-letter img {
+  border-radius: 10px;
+}
+.leadership-letter h2 {
+  font-size: clamp(1.6rem, 3vw, 2.45rem);
+  margin-bottom: 1.1rem;
+}
+.leadership-letter p + p {
+  margin-top: 1rem;
+}
+.leadership-letter .letter-signature {
+  margin-top: 1.5rem;
+  color: var(--navy);
+}
+@media (max-width: 1340px) {
+  .site-header .brand img {
+    width: 56px;
+    height: 56px;
+  }
+  .site-header .brand strong {
+    font-size: clamp(1.15rem, 1.8vw, 1.48rem);
+  }
+  .site-header .navigation {
+    gap: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .leadership-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 620px) {
+  .site-header .brand {
+    flex: 0 1 auto;
+  }
+  .site-header .brand img {
+    width: 49px;
+    height: 49px;
+  }
+  .site-header .brand strong {
+    font-size: clamp(1.06rem, 4.25vw, 1.23rem);
+  }
+  .leadership-letter {
+    grid-template-columns: 1fr;
+  }
+  .leadership-letter img {
+    max-width: 12rem;
+  }
+}

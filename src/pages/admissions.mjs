@@ -40,7 +40,7 @@ export default {
       </div></div></section>
       <section class="section" id="enquiry"><div class="shell split enquiry-layout">
         <div>${brief("ADMISSION ENQUIRY", "Talk to our admissions team", "Ask about class availability, entrance assessments, boarding or a campus visit.")}
-          <p class="contact-line">${icon("phone")} <a href="${school.phones[0].href}">${school.phones[0].label}</a></p>
+          ${school.phones.map(({ label, href }) => `<p class="contact-line">${icon("phone")} <a href="${href}">${label}</a></p>`).join("")}
           <p class="contact-line">${icon("mail")} <a href="mailto:${school.email}">${school.email}</a></p>
           ${link("Directions to the school", school.maps, "text-link", "external")}
         </div>

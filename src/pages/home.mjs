@@ -2,7 +2,7 @@ import { stages } from "../content.mjs";
 import { icon } from "../components.mjs";
 
 const heroPhotos = [
-  ["counselling", "Director Shri Mithilesh Kumar Singh at a student counselling programme"],
+  ["director", "Mr. Mithilesh Kumar Singh, Director"],
   ["paradeWide", "School parade on the Sasaram campus"],
   ["studentLeaders", "Student leaders at a school event"],
   ["tugOfWar", "Tug of war on the school field"],
@@ -25,7 +25,7 @@ export default {
           <div class="hero-inner">
             <p class="eyebrow hero-kicker">CBSE affiliated <span></span> Sasaram, Bihar</p>
             <h1 id="home-heading">G.S. Residential School</h1>
-            <p>English-medium day and residential education for girls and boys from Nursery to Class XII.</p>
+            <p>English-medium day and residential education from Nursery to Class XII.</p>
             <div class="button-row">
               ${link("Explore admissions", "admissions/", "button button-gold")}
               ${link("Discover our campus", "campus-life/", "button button-outline")}
@@ -74,12 +74,12 @@ export default {
       </div></aside>
       <section class="section welcome" id="welcome">
         <div class="shell welcome-grid">
-          <figure class="welcome-photo">${photo("campus", 'loading="lazy" decoding="async" width="900" height="600"')}<figcaption>${icon("pin")} Our campus in Sasaram</figcaption></figure>
+          <figure class="welcome-photo"><div class="campus-front-photo">${photo("campusFront", 'loading="lazy" decoding="async" width="1236" height="1600"')}</div><figcaption>${icon("pin")} Our campus in Sasaram</figcaption></figure>
           <div class="welcome-copy">
             ${brief("WELCOME TO G.S. RESIDENTIAL SCHOOL", "Growing up at G.S.")}
             <p>Set on Malwar Road in Sasaram, G.S. Residential School brings classroom learning, sport and creative activities together in a day-cum-residential community.</p>
             <p>Established in memory of Late Guru Charan Singh and Late Lalan Prasad Singh, the school began accepting student registrations in December 2014.</p>
-            ${link("Our story and leadership", "about/")}
+            ${link("Our story and leadership", "about/#leadership")}
           </div>
         </div>
         <dl class="shell school-facts">

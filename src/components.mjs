@@ -40,7 +40,7 @@ export function components(base, route) {
     '<span class="document-icon">' + icon('file') + '</span><span>' + escape(label) +
     '<small>PDF document</small></span>' + icon('download') + '</a>';
   const documentGroup = (entries) => '<div class="document-grid">' + entries.map(([label, file]) => documentLink(label, file)).join('') + '</div>';
-  const brand = () => '<a class="brand" href="' + url() + '"><img src="' + url('assets/photos/crest.png') + '" alt="" width="58" height="58"><span><strong>G.S. Residential School</strong><small>SASARAM • BIHAR</small></span></a>';
+  const brand = () => '<a class="brand" href="' + url() + '"><img src="' + url('assets/photos/school-crest.jpg') + '" alt="" width="66" height="66"><span><strong>G.S. Residential School</strong><small>SASARAM • BIHAR</small></span></a>';
   const brief = (eyebrow, heading, description = '') =>
     '<div class="section-intro"><p class="eyebrow">' + eyebrow + '</p><h2>' + heading + '</h2>' + (description ? '<p>' + description + '</p>' : '') + '</div>';
   const masthead = (kicker, heading, description, imageKey, actions = '') =>
@@ -74,8 +74,9 @@ export function components(base, route) {
     '<p>Day-cum-residential, co-educational school in Sasaram, Rohtas.</p></div>' +
     '<div><h2>Explore</h2>' + nav(navigation.slice(1, -1)) + '</div><div><h2>Parent resources</h2>' +
     nav([['Downloads', 'downloads/'], ['Transfer Certificate', 'tc/'], ['Mandatory Public Disclosure', 'mandatory-public-disclosure/'], ['Admission form', 'assets/documents/' + documents.admissions[0][1]]]) + '</div>' +
-    '<div><h2>Contact</h2><address>' + school.address + '</address><a href="' + school.phones[0].href + '">' + school.phones[0].label +
-    '</a><a href="mailto:' + school.email + '">' + school.email + '</a>' + link('Directions', school.maps, 'footer-directions', 'external') + '</div></div>' +
+    '<div><h2>Contact</h2><address>' + school.address + '</address>' +
+    school.phones.map(({ label, href }) => '<a href="' + href + '">' + label + '</a>').join('') +
+    '<a href="mailto:' + school.email + '">' + school.email + '</a>' + link('Directions', school.maps, 'footer-directions', 'external') + '</div></div>' +
     '<div class="footer-bottom"><p>© ' + new Date().getUTCFullYear() + ' ' + school.name + '</p><a href="' + url('privacy/') + '">Privacy</a></div></div></footer>';
   const lightbox = () => '<dialog class="lightbox" aria-label="Photo viewer"><div class="lightbox-inner"><button type="button" data-close aria-label="Close viewer">' + icon('close') +
     '</button><img alt=""><div class="lightbox-controls"><button type="button" data-previous aria-label="Previous photo">' + icon('arrow') +

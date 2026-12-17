@@ -40,11 +40,7 @@ export default {
             ],
             [
               "Disclosure contact",
-              '<a href="tel:+918298999397">+91 82989 99397</a> / <a href="' +
-                school.phones[0].href +
-                '">' +
-                school.phones[0].label +
-                "</a>",
+              school.phones.map(({ label, href }) => `<a href="${href}">${label}</a>`).join(" / "),
             ],
           ],
         )}
